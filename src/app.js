@@ -5,10 +5,10 @@ app.use(express.json())
 
 const recommendationRoutes = require("./routes/auth")
 app.use("/auth",recommendationRoutes)
-const PORT = 3000
+const PORT = process.env.PORT||3000
 
 app.listen(
     PORT,()=>{
-        console.log(`Recommendation Service Running on ${PORT}`)
+        console.log(`Authentication Service Running on ${PORT}`)
     }
 )
