@@ -3,9 +3,9 @@ RUN pnpm runtime set node 22 -g
 WORKDIR /app
 COPY package.json ./
 COPY pnpm-lock.yaml ./
+COPY pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-COPY . .
-
+COPY . . 
 
 # ---------- ETAPA 2: runtime ----------
 FROM node:20-alpine AS runtime
